@@ -39,3 +39,9 @@ secrets/
 # ---- Python bytecode cache ----
 __pycache__/
 *.pyc
+
+# ---- Third-party marketplace assets (Fab Standard License: NOT redistributable) ----
+# 这些资产不允许再分发，因此不进版本库；清单见 docs/art/third-party-assets.md
+Content/ThirdParty/
+ThirdPartyDownloads/
+*.unitypackage
