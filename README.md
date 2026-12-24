@@ -35,6 +35,16 @@
 & "D:\UE5\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\DevFolder\UE5\Game\craft_together\CraftTogether.uproject" -ExecCmds="Automation RunTests Craft;Quit" -unattended -nopause -nullrhi -nosplash -stdout -FullStdOutLogOutput
 ```
 
+## 数据表与原型试玩
+
+```powershell
+# 重新生成起步数据表（/Game/Data/DT_Item_Base、DT_Recipe_Base，可重复覆盖）
+& "D:\UE5\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\DevFolder\UE5\Game\craft_together\CraftTogether.uproject" -run=CraftDataBootstrap -unattended -nopause -nullrhi -nosplash
+```
+
+PIE 原型（M1 竖切片）：默认 GameMode 已是 `ACraftGameMode`（Pawn = `ACraftPlayerCharacter`）。在任意地图里放一个或多个 `CraftGatherNode`（自带 1m 方块占位），按 Play：
+W/A/S/D 移动，E 采集（250cm 内最近的目标），鼠标左右转视角（旧式键位为开发期占位，后续换 EnhancedInput 资产）。
+
 ## 目录约定
 
 ```

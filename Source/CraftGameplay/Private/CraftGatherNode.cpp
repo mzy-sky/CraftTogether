@@ -8,6 +8,8 @@
 #include "CraftEventBus.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "UObject/ConstructorHelpers.h"
 
 namespace
 {
@@ -39,6 +41,13 @@ ACraftGatherNode::ACraftGatherNode()
 	MeshComponent->SetupAttachment(RootComponent);
 
 	DisplayName = NSLOCTEXT("Craft", "GatherNode.DefaultName", "资源");
+
+	// Development placeholder visual: engine basic cube (1 m). Replace with an original Blender SM_ asset later.
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> PlaceholderMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (PlaceholderMesh.Succeeded())
+	{
+		MeshComponent->SetStaticMesh(PlaceholderMesh.Object);
+	}
 }
 
 FText ACraftGatherNode::GetInteractionPrompt(const AActor* Interactor) const

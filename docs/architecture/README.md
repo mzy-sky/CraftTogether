@@ -98,6 +98,11 @@ Source/
 | `CraftCore/Public/CraftProcessor.h` | `ICraftProcessor`：CanProcess / Process，Process 必须事务性（失败零副作用） | 编译期契约 |
 | `CraftGameplay/Public/CraftRecipeDefinition.h` | `FCraftRecipeRow`：配方表行结构（RowName = RecipeId，`ToRecipe` 转值类型） | 自动化测试 `Craft.Gameplay.Assemble` |
 | `CraftGameplay/Public/CraftAssembleProcessor.h` | `UCraftAssembleProcessor`：普通合成处理器（扣料 → 产出；放不下则回滚材料与已产出物） | 自动化测试 `Craft.Gameplay.Assemble` |
+| `CraftGameplay/Public/CraftInteractionComponent.h` | `UCraftInteractionComponent`：0.15s 周期扫描范围内最近的 `IInteractable`，缓存目标与提示，`TryInteract()` 触发 | 编译期契约（场景行为待 PIE 验证） |
+| `CraftGameplay/Public/CraftPlayerCharacter.h` | `ACraftPlayerCharacter`：最小可玩角色（弹簧臂相机 + 背包组件 + 交互组件 + WASD/E/鼠标原型键位） | 编译期契约（待 PIE 验证） |
+| `CraftTogether/CraftGameMode.h` | `ACraftGameMode`：组合根 GameMode，把 DefaultPawn 指到 `ACraftPlayerCharacter`（`GlobalDefaultGameMode` 已配置） | 编译期契约 |
+| `CraftEditor/Public/CraftDataBootstrapCommandlet.h` | `UCraftDataBootstrapCommandlet`：一次性命令脚本，生成 `/Game/Data/DT_Item_Base`（5 行）与 `/Game/Data/DT_Recipe_Base`（1 行） | 已运行：`-run=CraftDataBootstrap` 退出码 0 |
+| `Content/Data/DT_Item_Base.uasset`、`DT_Recipe_Base.uasset` | 起步数据表资产（Git LFS 管理） | 由命令脚本生成并可重复覆盖 |
 
 - 所有 GameplayTag 统一在 `Config/DefaultGameplayTags.ini` 登记（含 `Craft.*` 事件与 `UI.HUD.State.*` 频道）。
 - 测试运行方式见 `README.md`「测试」一节；无界面跑法：`UnrealEditor-Cmd.exe <uproject> -ExecCmds="Automation RunTests Craft;Quit" -nullrhi -unattended`。
