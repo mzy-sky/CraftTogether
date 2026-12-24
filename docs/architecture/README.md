@@ -94,6 +94,10 @@ Source/
 | `CraftGameplay/Public/CraftItemDefinition.h` | `FCraftItemDefRow`：物品定义表行结构（DisplayName / MaxStack / Category），主键为 RowName | 编译期契约 |
 | `CraftGameplay/Public/CraftInventoryComponent.h` | `UCraftInventoryComponent`：`IItemContainer` 参考实现（容量、堆叠合并/溢出、部分添加、变更广播 `Craft.Inventory.Changed`） | 自动化测试 `Craft.Gameplay.Inventory` |
 | `CraftGameplay/Public/CraftGatherNode.h` | `ACraftGatherNode`：`IInteractable` 参考实现；交互 → 扣自身次数 → 往交互者背包塞物品 → 广播 `Craft.Resource.Gathered` / `Craft.Interaction.Performed` | 编译期契约（场景 Actor 待编辑器验证） |
+| `CraftCore/Public/RecipeTypes.h` | `FCraftIngredient` / `FCraftRecipe`：输入清单 + 输出清单 + 基础耗时（纯值类型） | 编译期契约 |
+| `CraftCore/Public/CraftProcessor.h` | `ICraftProcessor`：CanProcess / Process，Process 必须事务性（失败零副作用） | 编译期契约 |
+| `CraftGameplay/Public/CraftRecipeDefinition.h` | `FCraftRecipeRow`：配方表行结构（RowName = RecipeId，`ToRecipe` 转值类型） | 自动化测试 `Craft.Gameplay.Assemble` |
+| `CraftGameplay/Public/CraftAssembleProcessor.h` | `UCraftAssembleProcessor`：普通合成处理器（扣料 → 产出；放不下则回滚材料与已产出物） | 自动化测试 `Craft.Gameplay.Assemble` |
 
 - 所有 GameplayTag 统一在 `Config/DefaultGameplayTags.ini` 登记（含 `Craft.*` 事件与 `UI.HUD.State.*` 频道）。
 - 测试运行方式见 `README.md`「测试」一节；无界面跑法：`UnrealEditor-Cmd.exe <uproject> -ExecCmds="Automation RunTests Craft;Quit" -nullrhi -unattended`。
