@@ -16,7 +16,7 @@ UE 5.9.0（CL 61469031，安装于 `D:\UE5\UE_5.9`）明确禁用 MSVC 14.51.*�
 ## 遗留与跟进
 
 - [ ] 若要消除 14.52 的 caution 警告：在 VS Installer“单个组件”补装 `MSVC v145 - VS 2026 C++ x64/x86 生成工具 (v14.50)`（组件 ID `Microsoft.VisualStudio.Component.VC.14.50.18.0.x86.x64`），装完校验 `cl.exe` 签名后重试。
-- [ ] 首次打开编辑器时确认 DDC 实际落到 `D:\UE5\DDC`（必要时完全重启 Epic 启动器使环境变量生效）。
+- [x] 首次打开编辑器时确认 DDC 实际落到 `D:\UE5\DDC`——已于 2026-12-25 04:15 用 `UnrealEditor-Cmd.exe`（`-nullrhi` 跑自动化测试、带 `UE-LocalDataCachePath=D:/UE5/DDC`）验证：`D:\UE5\DDC\Zen\...` 生成 19 个文件，C 盘 `UnrealEngine\Common\Zen\Data` 无新写入。
 - [ ] 当前已多装了 v14.50 的 ATL/MFC/CLI 支撑组件（无编译器本体），无害，可保留。
 
 ## 工具版本基线

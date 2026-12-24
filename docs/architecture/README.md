@@ -82,3 +82,14 @@ Source/
 - 任何 `UCLASS` / `USTRUCT` / `UENUM` 缺四段式注释（职责 / 生命周期 / 数据来源 / 修改注意）即视为未完成。
 
 参见：`docs/adr/ADR-0001-module-boundaries.md`
+
+## 7. 已落地的契约（M1 起始）
+
+| 文件 | 内容 | 验证 |
+|---|---|---|
+| `CraftCore/Public/Interactable.h` | `UInteractable` 三方法交互契约（GetInteractionPrompt / CanInteract / Interact） | 编译期契约 |
+| `CraftCore/Public/CraftEvent.h`、`CraftEventBus.h` | `FCraftEvent` 弱类型载荷 + `UCraftEventBus`（WorldSubsystem；频道即 GameplayTag；订阅父标签可收子标签事件） | 自动化测试 `Craft.Core.EventBus` |
+| `CraftWorld/Public/CraftDeterministic.h` | `FCraftDeterministic`：splitmix64 确定性哈希，黄金向量锁定算法 | 自动化测试 `Craft.World.Deterministic` |
+
+- 所有 GameplayTag 统一在 `Config/DefaultGameplayTags.ini` 登记（含 `Craft.*` 事件与 `UI.HUD.State.*` 频道）。
+- 测试运行方式见 `README.md`「测试」一节；无界面跑法：`UnrealEditor-Cmd.exe <uproject> -ExecCmds="Automation RunTests Craft;Quit" -nullrhi -unattended`。
