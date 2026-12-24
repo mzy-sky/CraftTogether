@@ -22,7 +22,7 @@
 |---|---|
 | Secret scanning + Push protection | 开启（GitHub 自动拦截密钥推送） |
 | `main` 分支保护规则集（Ruleset） | 禁止删除、禁止强推、要求线性历史、必须经 PR 合入 |
-| Actions 权限 | 仅允许 GitHub 官方 Action；默认令牌只读；外部 fork 的 PR 工作流需批准 |
+| Actions 权限 | 不引用任何外部 Action（工作流仅用 git / python3 内建命令）；默认令牌只读；外部 fork PR 工作流需批准 |
 | Fork PR 工作流审批 | 所有外部贡献者需批准后运行 |
 | Dependabot | 警报开启；`github-actions` 依赖每周检查 |
 | 私密漏洞报告 | 开启 |

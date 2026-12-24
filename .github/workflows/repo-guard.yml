@@ -18,9 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout (no persisted credentials)
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      # Why not actions/checkout: this repository uses the SHA-256 object format, where fetching a bare
+      # SHA through the action failed with "couldn't find remote ref". Fetching by ref (GITHUB_REF) works.
+      # Bonus: the workflow now uses zero third-party actions.
+      - name: Checkout by ref
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git init -q .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+
       - name: Static checks - module boundaries + secret patterns
         run: python3 tools/ci/check_repo.py
