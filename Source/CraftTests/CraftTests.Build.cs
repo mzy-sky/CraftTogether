@@ -9,7 +9,7 @@ public class CraftTests : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "CraftCore", "CraftWorld", "CraftGameplay" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "GameplayTags", "CraftCore", "CraftWorld", "CraftGameplay" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 	}

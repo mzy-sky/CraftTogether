@@ -28,6 +28,13 @@
 
 > 用 Epic 启动器打开前，请确保启动器已完全重启以继承新的 DDC 环境变量。
 
+## 测试
+
+```powershell
+# 无界面运行 Craft.* 自动化测试（事件总线、确定性哈希等）
+& "D:\UE5\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "D:\DevFolder\UE5\Game\craft_together\CraftTogether.uproject" -ExecCmds="Automation RunTests Craft;Quit" -unattended -nopause -nullrhi -nosplash -stdout -FullStdOutLogOutput
+```
+
 ## 目录约定
 
 ```
