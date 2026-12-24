@@ -1,0 +1,28 @@
+# ---- Unreal Engine generated / machine-specific folders ----
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+Platforms/
+
+# ---- IDE / project files (regenerate via GenerateProjectFiles) ----
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+.vs/
+.vscode/
+.idea/
+*.xcodeproj/
+*.xcworkspace/
+
+# ---- Local tooling / agent metadata (not part of the shipped project) ----
+.workbuddy/
+
+# ---- OS noise ----
+Thumbs.db
+Desktop.ini
+.DS_Store
