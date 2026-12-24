@@ -26,3 +26,12 @@ Platforms/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# ---- Secrets / credentials (never commit) ----
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/

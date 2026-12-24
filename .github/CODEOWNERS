@@ -1,0 +1,7 @@
+# Code owners: every path is reviewed/owned by the maintainer.
+# Format: <path pattern> <owner> [<owner> ...]
+*                       @mzy-sky
+/.github/               @mzy-sky
+/tools/                 @mzy-sky
+/Source/CraftCore/      @mzy-sky
+/docs/adr/              @mzy-sky

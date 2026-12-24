@@ -1,5 +1,7 @@
 # CraftTogether
 
+仓库：<https://github.com/mzy-sky/CraftTogether>（public，main 受规则集保护，提交须经 PR 并通过 `repo-guard`；漏洞报告与加固基线见 [SECURITY.md](SECURITY.md)，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)）
+
 宋式简素白描风格的 3D low poly 中国风开放世界沙盒游戏（修仙 / 武侠 / 丹药 / 符咒），Unreal Engine 5.9 + C++（逻辑不使用蓝图），Blender + GIMP 3.2.8 + Inkscape 原创美术。
 
 > 当前状态：M0 骨架阶段，仅包含可编译的空模块，尚未开工玩法。

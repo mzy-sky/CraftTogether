@@ -1,0 +1,14 @@
+version: 2
+
+updates:
+  # Keep CI actions patched. Only GitHub-owned actions are allowed by the repo's Actions policy.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "ci"
