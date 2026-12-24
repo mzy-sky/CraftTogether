@@ -18,14 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Why not actions/checkout: this repository uses the SHA-256 object format, where fetching a bare
-      # SHA through the action failed with "couldn't find remote ref". Fetching by ref (GITHUB_REF) works.
-      # Bonus: the workflow now uses zero third-party actions.
+      # Why not actions/checkout: this repository uses the SHA-256 object format. The action creates a
+      # SHA-1 work repo and fails to fetch ("mismatched algorithms: client sha1; server sha256").
+      # The runner's git supports SHA-256, so we init with --object-format=sha256 and fetch GITHUB_REF.
+      # Bonus: the workflow uses zero third-party actions.
       - name: Checkout by ref
         env:
           GIT_TERMINAL_PROMPT: "0"
         run: |
-          git init -q .
+          git init -q --object-format=sha256 .
           git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
           git fetch -q --depth=1 origin "${GITHUB_REF}"
           git checkout -q FETCH_HEAD
