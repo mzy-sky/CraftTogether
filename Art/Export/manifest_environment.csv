@@ -1,0 +1,10 @@
+SM_Bamboo_Cluster_01,Environment,220,150,M_Craft_Bamboo
+SM_Bush_01,Environment,60,36,M_Craft_Leaf
+SM_Grass_Tuft_01,Environment,36,54,M_Craft_Grass
+SM_Log_01,Environment,68,40,M_Craft_Bark
+SM_Mushroom_01,Environment,156,90,M_Craft_Paper,M_Craft_Rust
+SM_Rock_Boulder_01,Environment,80,42,M_Craft_Rock
+SM_Rock_Flat_01,Environment,80,42,M_Craft_Rock
+SM_Stump_01,Environment,64,36,M_Craft_Bark,M_Craft_Wood
+SM_Tree_Broadleaf_01,Environment,104,62,M_Craft_Bark,M_Craft_Leaf
+SM_Tree_Pine_01,Environment,66,41,M_Craft_Bark,M_Craft_Pine

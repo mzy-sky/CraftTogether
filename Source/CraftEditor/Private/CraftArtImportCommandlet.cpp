@@ -42,6 +42,9 @@ int32 UCraftArtImportCommandlet::Main(const FString& Params)
 {
 	TArray<UAssetImportTask*> Tasks;
 	AddTasks(TEXT("Art/Export/Items"), TEXT("*.fbx"), TEXT("/Game/Art/Items"), Tasks);
+	AddTasks(TEXT("Art/Export/Environment"), TEXT("*.fbx"), TEXT("/Game/Art/Environment"), Tasks);
+	AddTasks(TEXT("Art/Export/Building"), TEXT("*.fbx"), TEXT("/Game/Art/Building"), Tasks);
+	AddTasks(TEXT("Art/Export/Props"), TEXT("*.fbx"), TEXT("/Game/Art/Props"), Tasks);
 	AddTasks(TEXT("Art/Export/Icons"), TEXT("*.png"), TEXT("/Game/Art/Icons"), Tasks);
 	AddTasks(TEXT("Art/Export/UI"), TEXT("*.png"), TEXT("/Game/Art/UI"), Tasks);
 
