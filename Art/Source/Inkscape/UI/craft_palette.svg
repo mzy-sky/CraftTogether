@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256">
+  <rect width="512" height="256" fill="#F4EFE2"/>
+  <g font-family="sans-serif" font-size="10" fill="#2E2B26" text-anchor="middle">
+    <rect x="16" y="16" width="72" height="72" fill="#2E2B26"/><text x="52" y="102">ink</text>
+    <rect x="100" y="16" width="72" height="72" fill="#B89B72"/><text x="136" y="102">ochre</text>
+    <rect x="184" y="16" width="72" height="72" fill="#8CA0A1"/><text x="220" y="102">indigo</text>
+    <rect x="268" y="16" width="72" height="72" fill="#F4EFE2"/><text x="304" y="102">silk</text>
+    <rect x="352" y="16" width="72" height="72" fill="#B23A2E"/><text x="388" y="102">cinnabar</text>
+    <rect x="436" y="16" width="72" height="72" fill="#3F6F8F"/><text x="472" y="102">stoneblue</text>
+
+    <rect x="16" y="136" width="72" height="72" fill="#6B5540"/><text x="52" y="222">bark</text>
+    <rect x="100" y="136" width="72" height="72" fill="#7C8285"/><text x="136" y="222">rock</text>
+    <rect x="184" y="136" width="72" height="72" fill="#5C6066"/><text x="220" y="222">iron</text>
+    <rect x="268" y="136" width="72" height="72" fill="#94583F"/><text x="304" y="222">rust</text>
+    <rect x="352" y="136" width="72" height="72" fill="#788C54"/><text x="388" y="222">herb</text>
+    <rect x="436" y="136" width="72" height="72" fill="#C8A97E"/><text x="472" y="222">wood</text>
+  </g>
+</svg>
