@@ -1,0 +1,10 @@
+SM_Chest_01,Building,60,40,M_Craft_Wood,M_Craft_Iron
+SM_Fence_01,Building,60,40,M_Craft_Wood
+SM_Floor_Tile_01,Building,12,8,M_Craft_Paving
+SM_Pillar_Wood_01,Building,36,24,M_Craft_Wood,M_Craft_Paving
+SM_Roof_Ridge_01,Building,36,24,M_Craft_RoofTile
+SM_Roof_Tile_01,Building,72,48,M_Craft_RoofTile
+SM_Stove_Furnace_01,Building,100,58,M_Craft_Rock,M_Craft_Iron,M_Craft_Ink
+SM_Wall_Plain_01,Building,36,24,M_Craft_Plaster,M_Craft_Wood
+SM_Wall_Window_01,Building,108,72,M_Craft_Plaster,M_Craft_Wood
+SM_Workbench_01,Building,72,48,M_Craft_Wood,M_Craft_Bark
