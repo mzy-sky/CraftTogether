@@ -90,6 +90,10 @@ Source/
 | `CraftCore/Public/Interactable.h` | `UInteractable` 三方法交互契约（GetInteractionPrompt / CanInteract / Interact） | 编译期契约 |
 | `CraftCore/Public/CraftEvent.h`、`CraftEventBus.h` | `FCraftEvent` 弱类型载荷 + `UCraftEventBus`（WorldSubsystem；频道即 GameplayTag；订阅父标签可收子标签事件） | 自动化测试 `Craft.Core.EventBus` |
 | `CraftWorld/Public/CraftDeterministic.h` | `FCraftDeterministic`：splitmix64 确定性哈希，黄金向量锁定算法 | 自动化测试 `Craft.World.Deterministic` |
+| `CraftCore/Public/CraftItemTypes.h`、`ItemContainer.h` | `FCraftItemStack`（ItemId + Count）与 `IItemContainer`（CountItem / AddItem / RemoveItem / GetAllStacks / GetCapacity） | 编译期契约 |
+| `CraftGameplay/Public/CraftItemDefinition.h` | `FCraftItemDefRow`：物品定义表行结构（DisplayName / MaxStack / Category），主键为 RowName | 编译期契约 |
+| `CraftGameplay/Public/CraftInventoryComponent.h` | `UCraftInventoryComponent`：`IItemContainer` 参考实现（容量、堆叠合并/溢出、部分添加、变更广播 `Craft.Inventory.Changed`） | 自动化测试 `Craft.Gameplay.Inventory` |
+| `CraftGameplay/Public/CraftGatherNode.h` | `ACraftGatherNode`：`IInteractable` 参考实现；交互 → 扣自身次数 → 往交互者背包塞物品 → 广播 `Craft.Resource.Gathered` / `Craft.Interaction.Performed` | 编译期契约（场景 Actor 待编辑器验证） |
 
 - 所有 GameplayTag 统一在 `Config/DefaultGameplayTags.ini` 登记（含 `Craft.*` 事件与 `UI.HUD.State.*` 频道）。
 - 测试运行方式见 `README.md`「测试」一节；无界面跑法：`UnrealEditor-Cmd.exe <uproject> -ExecCmds="Automation RunTests Craft;Quit" -nullrhi -unattended`。

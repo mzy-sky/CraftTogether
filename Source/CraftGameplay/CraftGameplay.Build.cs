@@ -9,7 +9,7 @@ public class CraftGameplay : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "CraftCore" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "GameplayTags", "CraftCore" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "InputCore", "EnhancedInput" });
 	}
